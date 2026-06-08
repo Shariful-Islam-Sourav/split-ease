@@ -197,5 +197,4 @@ SOFTWARE.
 
 ## 👤 Author
 
-**Sora B.**  
-Sejong University — Introduction to Open Source Software, Semester 4, 2026
+**SOURAV MD SHARIFUL ISLAM**  
