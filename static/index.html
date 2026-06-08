@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SplitEase — Group Expense Splitter</title>
+  <meta name="description" content="A modern group expense tracking app. Add members, log shared expenses, and calculate who owes whom with smart debt simplification." />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <!-- ── Animated background orbs ───────────────────────────────────────── -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ── App layout ──────────────────────────────────────────────────────── -->
+  <div class="layout">
+
+    <!-- Sidebar navigation -->
+    <aside class="sidebar" role="navigation" aria-label="Main navigation">
+      <div class="logo">
+        <div class="logo-icon" aria-hidden="true">💰</div>
+        <div>
+          <div class="logo-text">SplitEase</div>
+          <div class="logo-sub">Expense Splitter</div>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Menu</div>
+      <nav>
+        <div class="nav-item active" data-page="dashboard" id="nav-dashboard" onclick="navigate('dashboard')" role="button" tabindex="0" aria-label="Dashboard">
+          <span class="nav-icon" aria-hidden="true">🏠</span>
+          <span class="nav-label">Dashboard</span>
+        </div>
+        <div class="nav-item" data-page="members" id="nav-members" onclick="navigate('members')" role="button" tabindex="0" aria-label="Members">
+          <span class="nav-icon" aria-hidden="true">👥</span>
+          <span class="nav-label">Members</span>
+        </div>
+        <div class="nav-item" data-page="expenses" id="nav-expenses" onclick="navigate('expenses')" role="button" tabindex="0" aria-label="Expenses">
+          <span class="nav-icon" aria-hidden="true">🧾</span>
+          <span class="nav-label">Expenses</span>
+        </div>
+        <div class="nav-item" data-page="balances" id="nav-balances" onclick="navigate('balances')" role="button" tabindex="0" aria-label="Balances">
+          <span class="nav-icon" aria-hidden="true">⚖️</span>
+          <span class="nav-label">Balances</span>
+        </div>
+        <div class="nav-item" data-page="charts" id="nav-charts" onclick="navigate('charts')" role="button" tabindex="0" aria-label="Charts">
+          <span class="nav-icon" aria-hidden="true">📊</span>
+          <span class="nav-label">Charts</span>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-version">v1.0 · Open Source Project</div>
+      </div>
+    </aside>
+
+    <!-- Main content area (rendered by app.js) -->
+    <main class="main" id="main-area" role="main">
+      <div id="main-content">
+        <div class="loading-spinner"><div class="spinner"></div></div>
+      </div>
+    </main>
+
+  </div><!-- /.layout -->
+
+  <!-- ── Modal overlay ───────────────────────────────────────────────────── -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box" id="modal-box"></div>
+  </div>
+
+  <!-- ── Toast notification container ────────────────────────────────────── -->
+  <div id="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
